@@ -19,6 +19,7 @@ package eu.cdevreeze.aimodel.web;
 import org.jspecify.annotations.Nullable;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatResponse;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -34,8 +35,8 @@ public class SimpleChatController {
 
     private final ChatClient chatClient;
 
-    public SimpleChatController(ChatClient.Builder chatClientBuilder) {
-        this.chatClient = chatClientBuilder.build();
+    public SimpleChatController(@Qualifier("ollamaChatClient") ChatClient chatClient) {
+        this.chatClient = chatClient;
     }
 
     @GetMapping(value = "/prompt", produces = MediaType.APPLICATION_JSON_VALUE)

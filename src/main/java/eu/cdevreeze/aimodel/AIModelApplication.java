@@ -16,8 +16,11 @@
 
 package eu.cdevreeze.aimodel;
 
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.ollama.OllamaChatModel;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
 
 /**
  * Simple Spring Boot web application that connects to an Ollama Docker container.
@@ -33,4 +36,8 @@ public class AIModelApplication {
         SpringApplication.run(AIModelApplication.class, args);
     }
 
+    @Bean
+    public ChatClient ollamaChatClient(OllamaChatModel ollamaChatModel) {
+        return ChatClient.create(ollamaChatModel);
+    }
 }
