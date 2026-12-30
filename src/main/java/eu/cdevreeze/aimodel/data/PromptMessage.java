@@ -18,7 +18,7 @@ package eu.cdevreeze.aimodel.data;
 
 /**
  * Prompt message. This data is passed as JSON request body to the "/prompt" endpoint.
- * Indeed, Jackson relates instances of this class to JSON objects with a "message" field.
+ * Indeed, Jackson maps instances of this class to JSON objects with a "message" field.
  *
  * @author Chris de Vreeze
  */
