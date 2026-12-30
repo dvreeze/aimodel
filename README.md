@@ -27,11 +27,9 @@ Sample HTTP request:
 
 ```bash
 #!/bin/bash
-PROMPT="Is the Foreign Function and Memory Java API a game changer?"
+PROMPT="Is+the+Foreign+Function+and+Memory+Java+API+a+game+changer"
 
-curl http://localhost:8080/prompt \
-  -H "Content-Type: application/json" \
-  -d '{ "message": "'"${PROMPT}"'" }' | jq
+curl http://localhost:8080/prompt?message=${PROMPT} | jq
 ```
 
 That was an interesting one. The same prompt but using the shorthand FFM led to a reply that had

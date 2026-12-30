@@ -16,13 +16,12 @@
 
 package eu.cdevreeze.aimodel.web;
 
-import eu.cdevreeze.aimodel.data.PromptMessage;
 import org.jspecify.annotations.Nullable;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -39,10 +38,10 @@ public class SimpleChatController {
         this.chatClient = chatClientBuilder.build();
     }
 
-    @PostMapping(value = "/prompt", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public @Nullable ChatResponse sendPrompt(@RequestBody PromptMessage message) {
+    @GetMapping(value = "/prompt", produces = MediaType.APPLICATION_JSON_VALUE)
+    public @Nullable ChatResponse prompt(@RequestParam String message) {
         return chatClient.prompt()
-                .user(message.message())
+                .user(message)
                 .call()
                 .chatResponse();
     }
