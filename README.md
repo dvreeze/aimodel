@@ -5,11 +5,11 @@
 A simple Spring Boot web application, exposing an LLM running in an Ollama Docker container.
 
 This is simply an attempt to learn from the
-[https://github.com/danvega/spring-ai-workshop/blob/main/slides/ai-java-developers-full-course.pdf](Spring AI Workshop)
+[Spring AI Workshop](https://github.com/danvega/spring-ai-workshop/blob/main/slides/ai-java-developers-full-course.pdf)
 given by Dan Vega, and to put this into practice.
 
 This web application requires a running [Ollama Docker container](https://hub.docker.com/r/ollama/ollama) in order to run.
-See [Ollama quickstart(https://docs.ollama.com/quickstart) for more information about running Ollama. For example:
+See [Ollama quickstart](https://docs.ollama.com/quickstart) for more information about running Ollama. For example:
 
 ```bash
 docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
