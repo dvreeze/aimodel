@@ -21,6 +21,9 @@ docker exec -it ollama ollama run llama3
 For more information on using an Ollama Docker container from Spring AI, see
 [Spring AI and Ollama](https://docs.spring.io/spring-ai/reference/integrations/models/ollama/index.html).
 
+For more on Spring AI, see
+[Spring AI reference documentation](https://docs.spring.io/spring-ai/reference/index.html).
+
 ## Sample requests
 
 Sample HTTP request:
@@ -34,3 +37,14 @@ curl http://localhost:8080/ollama/prompt?message=${PROMPT} | jq
 
 That was an interesting one. The same prompt but using the shorthand FFM led to a reply that had
 nothing to do with the Foreign Function and Memory API in Java.
+
+Another request, limiting the topic to programming languages:
+
+```bash
+#!/bin/bash
+PROMPT="Is+the+Foreign+Function+and+Memory+Java+API+a+game+changer"
+
+curl http://localhost:8080/ollama/pl/prompt?message=${PROMPT} | jq
+```
+
+When changing the prompt to one about an entirely different topic, the LLM will let us know.

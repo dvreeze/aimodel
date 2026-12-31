@@ -25,6 +25,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Flux;
 
 /**
  * Simple chat controller using an Ollama chat client.
@@ -47,5 +48,38 @@ public class SimpleOllamaChatController {
                 .user(message)
                 .call()
                 .chatResponse();
+    }
+
+    @GetMapping(value = "/stream", produces = MediaType.APPLICATION_JSON_VALUE)
+    public @Nullable Flux<ChatResponse> promptReactively(@RequestParam String message) {
+        return chatClient.prompt()
+                .user(message)
+                .stream()
+                .chatResponse();
+    }
+
+    @GetMapping(value = "/pl/prompt", produces = MediaType.APPLICATION_JSON_VALUE)
+    public @Nullable ChatResponse promptAboutProgramming(@RequestParam String message) {
+        return chatClient.prompt()
+                .user(message)
+                .system(getSystemMessageForDeveloperRole())
+                .call()
+                .chatResponse();
+    }
+
+    @GetMapping(value = "/pl/stream", produces = MediaType.APPLICATION_JSON_VALUE)
+    public @Nullable Flux<ChatResponse> promptAboutProgrammingReactively(@RequestParam String message) {
+        return chatClient.prompt()
+                .user(message)
+                .system(getSystemMessageForDeveloperRole())
+                .stream()
+                .chatResponse();
+    }
+
+    private static String getSystemMessageForDeveloperRole() {
+        return """
+                You are a senior programmer with broad and deep knowledge of most popular programming
+                languages. You ONLY respond to questions about the topic of programming languages.
+                """;
     }
 }
