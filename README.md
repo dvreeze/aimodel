@@ -29,7 +29,7 @@ Sample HTTP request:
 #!/bin/bash
 PROMPT="Is+the+Foreign+Function+and+Memory+Java+API+a+game+changer"
 
-curl http://localhost:8080/prompt?message=${PROMPT} | jq
+curl http://localhost:8080/ollama/prompt?message=${PROMPT} | jq
 ```
 
 That was an interesting one. The same prompt but using the shorthand FFM led to a reply that had

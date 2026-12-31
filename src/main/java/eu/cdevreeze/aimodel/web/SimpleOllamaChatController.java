@@ -22,20 +22,22 @@ import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Simple chat controller.
+ * Simple chat controller using an Ollama chat client.
  *
  * @author Chris de Vreeze
  */
 @RestController
-public class SimpleChatController {
+@RequestMapping("/ollama")
+public class SimpleOllamaChatController {
 
     private final ChatClient chatClient;
 
-    public SimpleChatController(@Qualifier("ollamaChatClient") ChatClient chatClient) {
+    public SimpleOllamaChatController(@Qualifier("ollamaChatClient") ChatClient chatClient) {
         this.chatClient = chatClient;
     }
 
