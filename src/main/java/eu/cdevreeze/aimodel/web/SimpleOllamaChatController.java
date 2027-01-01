@@ -17,6 +17,7 @@
 package eu.cdevreeze.aimodel.web;
 
 import eu.cdevreeze.aimodel.data.BookList;
+import eu.cdevreeze.aimodel.tools.DateTimeTools;
 import org.jspecify.annotations.Nullable;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatResponse;
@@ -55,6 +56,7 @@ public class SimpleOllamaChatController {
     public @Nullable ChatResponse prompt(@RequestParam String message) {
         return chatClient.prompt()
                 .user(message)
+                .tools(new DateTimeTools())
                 .call()
                 .chatResponse();
     }
@@ -64,6 +66,7 @@ public class SimpleOllamaChatController {
         return chatClient.prompt()
                 .user(message)
                 .system(getSystemMessageForDeveloperRole())
+                .tools(new DateTimeTools())
                 .call()
                 .chatResponse();
     }
