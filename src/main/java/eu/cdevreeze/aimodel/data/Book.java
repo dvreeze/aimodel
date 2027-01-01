@@ -20,25 +20,26 @@ import org.jspecify.annotations.Nullable;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 /**
- * Book data.
+ * Book data. Most record components are nullable, because they tend to be unknown by the LLM.
  *
  * @author Chris de Vreeze
  */
 public record Book(
-        String isbn10,
-        String isbn13,
+        @Nullable String isbn10,
+        @Nullable String isbn13,
         String title,
-        List<String> authors,
-        String language,
-        String publisher,
-        LocalDate publicationDate,
+        @Nullable List<String> authors,
+        @Nullable String language,
+        @Nullable String publisher,
+        @Nullable LocalDate publicationDate,
         @Nullable String edition,
         @Nullable String summary
 ) {
 
     public Book {
-        authors = List.copyOf(authors); // immutable List
+        authors = Optional.ofNullable(authors).map(List::copyOf).orElse(List.of()); // Immutable List
     }
 }

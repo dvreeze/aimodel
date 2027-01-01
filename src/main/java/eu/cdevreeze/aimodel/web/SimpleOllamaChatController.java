@@ -20,6 +20,7 @@ import eu.cdevreeze.aimodel.data.BookList;
 import org.jspecify.annotations.Nullable;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatResponse;
+import org.springframework.ai.template.st.StTemplateRenderer;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -39,7 +40,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/ollama")
 public class SimpleOllamaChatController {
 
-    // TODO Multimodality (images, sound), chat/session memory
+    // TODO Multimodality (images/sound), chat memory/session, prompt sanitization, prompt stuffing, RAG
 
     private final ChatClient chatClient;
 
@@ -71,9 +72,10 @@ public class SimpleOllamaChatController {
     public @Nullable BookList findBooks(@RequestParam String topic) {
         return chatClient.prompt()
                 .user(u ->
-                        u.text("Find some good books on the following topic: {topic}")
+                        u.text("Find some highly rated books on the following topic: {topic}")
                                 .param("topic", topic)
                 )
+                .templateRenderer(StTemplateRenderer.builder().startDelimiterToken('{').endDelimiterToken('}').build())
                 .call()
                 .entity(
                         BookList.class,
@@ -85,15 +87,29 @@ public class SimpleOllamaChatController {
     public @Nullable BookList findBooksAboutProgramming(@RequestParam String topic) {
         return chatClient.prompt()
                 .user(u ->
-                        u.text("Find some good books on the following programming topic: {topic}")
+                        u.text("Find some highly rated books on the following programming topic: {topic}")
                                 .param("topic", topic)
                 )
                 .system(getSystemMessageForProgrammingExpert())
+                .templateRenderer(StTemplateRenderer.builder().startDelimiterToken('{').endDelimiterToken('}').build())
                 .call()
                 .entity(
                         BookList.class,
                         spec -> spec.useProviderStructuredOutput().validateSchema()
                 );
+    }
+
+    @GetMapping(value = "/pl/books-unstructured", produces = MediaType.TEXT_PLAIN_VALUE)
+    public @Nullable String findBooksAboutProgrammingUnstructured(@RequestParam String topic) {
+        return chatClient.prompt()
+                .user(u ->
+                        u.text("Find some highly rated books on the following programming topic: {topic}")
+                                .param("topic", topic)
+                )
+                .system(getSystemMessageForProgrammingExpert())
+                .templateRenderer(StTemplateRenderer.builder().startDelimiterToken('{').endDelimiterToken('}').build())
+                .call()
+                .content();
     }
 
     private static String getSystemMessageForDeveloperRole() {
@@ -106,12 +122,9 @@ public class SimpleOllamaChatController {
     private static String getSystemMessageForProgrammingExpert() {
         return """
                 You are an expert in programming and programming languages.
-                You ONLY search for books on the topic of computer programming.
+                You ONLY search for books within the context of computer programming.
                 
                 If you are unsure about a certain output, leave it out. Do not guess.
-                
-                Do include books that are widely considered to be excellent books,
-                especially if they are regarded outstanding books by many distinguished software engineers.
                 
                 Prefer recent books over relatively old books if the topic has evolved a lot and
                 more recent good books have been written about the same topic. For example, Scala 3 is
