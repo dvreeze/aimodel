@@ -16,6 +16,7 @@
 
 package eu.cdevreeze.aimodel.web;
 
+import eu.cdevreeze.aimodel.data.BookList;
 import org.jspecify.annotations.Nullable;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatResponse;
@@ -25,7 +26,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import reactor.core.publisher.Flux;
 
 /**
  * Simple chat controller using an Ollama chat client.
@@ -42,19 +42,14 @@ public class SimpleOllamaChatController {
         this.chatClient = chatClient;
     }
 
+    // Note: If instead of invoking method "call" we would invoke method "stream",
+    // the result type would be a (reactive) "reactor.core.publisher.Flux" of "ChatResponse" instances.
+
     @GetMapping(value = "/prompt", produces = MediaType.APPLICATION_JSON_VALUE)
     public @Nullable ChatResponse prompt(@RequestParam String message) {
         return chatClient.prompt()
                 .user(message)
                 .call()
-                .chatResponse();
-    }
-
-    @GetMapping(value = "/stream", produces = MediaType.APPLICATION_JSON_VALUE)
-    public @Nullable Flux<ChatResponse> promptReactively(@RequestParam String message) {
-        return chatClient.prompt()
-                .user(message)
-                .stream()
                 .chatResponse();
     }
 
@@ -67,19 +62,40 @@ public class SimpleOllamaChatController {
                 .chatResponse();
     }
 
-    @GetMapping(value = "/pl/stream", produces = MediaType.APPLICATION_JSON_VALUE)
-    public @Nullable Flux<ChatResponse> promptAboutProgrammingReactively(@RequestParam String message) {
+    @GetMapping(value = "/books", produces = MediaType.APPLICATION_JSON_VALUE)
+    public @Nullable BookList findBooks(@RequestParam String topic) {
         return chatClient.prompt()
-                .user(message)
-                .system(getSystemMessageForDeveloperRole())
-                .stream()
-                .chatResponse();
+                .user(u ->
+                        u.text("Find some good books on the following topic: {topic}")
+                                .param("topic", topic)
+                )
+                .call()
+                .entity(BookList.class);
+    }
+
+    @GetMapping(value = "/pl/books", produces = MediaType.APPLICATION_JSON_VALUE)
+    public @Nullable BookList findBooksAboutProgramming(@RequestParam String topic) {
+        return chatClient.prompt()
+                .user(u ->
+                        u.text("Find some good books on the following programming topic: {topic}")
+                                .param("topic", topic)
+                )
+                .system(getSystemMessageForProgrammingExpert())
+                .call()
+                .entity(BookList.class);
     }
 
     private static String getSystemMessageForDeveloperRole() {
         return """
                 You are a senior programmer with broad and deep knowledge of most popular programming
                 languages. You ONLY respond to questions about the topic of programming languages.
+                """;
+    }
+
+    private static String getSystemMessageForProgrammingExpert() {
+        return """
+                You are an expert in programming and programming languages.
+                You only search for books on the topic of computer programming.
                 """;
     }
 }

@@ -36,6 +36,8 @@ public class AIModelApplication {
         SpringApplication.run(AIModelApplication.class, args);
     }
 
+    // TODO Move somewhere else
+
     @Bean
     public ChatClient ollamaChatClient(OllamaChatModel ollamaChatModel) {
         return ChatClient.create(ollamaChatModel);
