@@ -29,12 +29,17 @@ import org.springframework.web.bind.annotation.RestController;
 
 /**
  * Simple chat controller using an Ollama chat client.
+ * <p>
+ * This REST controller shows several Spring AI features, such as support for multiple chat clients,
+ * the use of system messages, prompt templates, structured output, etc.
  *
  * @author Chris de Vreeze
  */
 @RestController
 @RequestMapping("/ollama")
 public class SimpleOllamaChatController {
+
+    // TODO Multimodality (images, sound), chat/session memory
 
     private final ChatClient chatClient;
 

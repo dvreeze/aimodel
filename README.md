@@ -16,6 +16,8 @@ docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
 
 # Executing commands directly in this container, using the Llama3 LLM:
 docker exec -it ollama ollama run llama3
+# Or, using another model (see e.g. https://lumadock.com/tutorials/best-ollama-models)
+docker exec -it ollama ollama run llama3.2:3b
 ```
 
 For more information on using an Ollama Docker container from Spring AI, see
