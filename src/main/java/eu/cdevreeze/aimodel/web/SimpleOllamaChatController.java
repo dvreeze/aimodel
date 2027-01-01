@@ -99,8 +99,8 @@ public class SimpleOllamaChatController {
                 );
     }
 
-    @GetMapping(value = "/pl/books-unstructured", produces = MediaType.TEXT_PLAIN_VALUE)
-    public @Nullable String findBooksAboutProgrammingUnstructured(@RequestParam String topic) {
+    @GetMapping(value = "/pl/books-unstructured", produces = MediaType.APPLICATION_JSON_VALUE)
+    public @Nullable ChatResponse findBooksAboutProgrammingUnstructured(@RequestParam String topic) {
         return chatClient.prompt()
                 .user(u ->
                         u.text("Find some highly rated books on the following programming topic: {topic}")
@@ -109,7 +109,7 @@ public class SimpleOllamaChatController {
                 .system(getSystemMessageForProgrammingExpert())
                 .templateRenderer(StTemplateRenderer.builder().startDelimiterToken('{').endDelimiterToken('}').build())
                 .call()
-                .content();
+                .chatResponse();
     }
 
     private static String getSystemMessageForDeveloperRole() {
