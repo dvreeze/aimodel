@@ -70,7 +70,10 @@ public class SimpleOllamaChatController {
                                 .param("topic", topic)
                 )
                 .call()
-                .entity(BookList.class);
+                .entity(
+                        BookList.class,
+                        spec -> spec.useProviderStructuredOutput().validateSchema()
+                );
     }
 
     @GetMapping(value = "/pl/books", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -82,7 +85,10 @@ public class SimpleOllamaChatController {
                 )
                 .system(getSystemMessageForProgrammingExpert())
                 .call()
-                .entity(BookList.class);
+                .entity(
+                        BookList.class,
+                        spec -> spec.useProviderStructuredOutput().validateSchema()
+                );
     }
 
     private static String getSystemMessageForDeveloperRole() {
